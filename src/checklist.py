@@ -61,8 +61,11 @@ optional = {
 def reward_rows(entries):
     rows = []
     for key, area, action, effect in entries:
+        mark = '<small class="choice-mark">★ 選び直し不可</small>' if key in {
+            "draught", "teaching", "ngamahu", "tasalio", "tawhoa"
+        } else ""
         rows.append(f'<label><input type="checkbox" data-reward="{key}">'
-                    f'<span><b>{escape(effect)}</b><small>{escape(area)}で{escape(action)}。</small></span></label>')
+                    f'<span>{mark}<b>{escape(effect)}</b><small>{escape(area)}で{escape(action)}。</small></span></label>')
     return "".join(rows)
 
 
