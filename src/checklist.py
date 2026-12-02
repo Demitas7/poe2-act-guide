@@ -65,15 +65,15 @@ def reward_rows(entries):
             "draught", "teaching", "ngamahu", "tasalio", "tawhoa"
         } else ""
         rows.append(f'<label><input type="checkbox" data-reward="{key}">'
-                    f'<span>{mark}<b>{escape(effect)}</b><small>{escape(area)}で{escape(action)}。</small></span></label>')
+                    f'<span>{mark}<b>{escape(effect)}</b><small>{escape(area)}：{escape(action)}。</small></span></label>')
     return "".join(rows)
 
 
 def checklist(act):
     return (f'<section class="checklist" id="check-act{act}"><h2>Act {act} クリア時の確認</h2>'
             f'<p>クリア時のレベル目安　<b>Lv. {levels[act - 1]} 前後</b></p>'
-            '<p><small>攻略例をもとにしたキャラクターレベルの目安です。進行に必要な最低レベルはありません。</small></p>'
-            '<p>報酬を受け取ったらチェックしてください。</p>'
+            '<p><small>攻略例でのレベルです。このレベルに届く前でも先に進めます。</small></p>'
+            '<p>報酬を受け取ったらチェック。書やタトゥーは使い終えてからチェックします。</p>'
             '<p><output aria-live="polite"></output> <small class="storage-note">このブラウザに保存</small></p>'
             + '<h3>恒久強化</h3>' + reward_rows(rewards[act])
             + '<h3>寄り道で取れる報酬・解放</h3>' + reward_rows(optional[act]) + '</section>')
