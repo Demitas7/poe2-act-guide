@@ -38,14 +38,39 @@ rewards = {
 }
 
 
-def checklist(act):
+optional = {
+    1: [
+        ("mud-gem", "泥の巣穴", "ボスを倒し、野営地で報酬を受け取る", "ジェム報酬"),
+        ("salvage", "オガム村", "鍛冶道具を拾い、レンリーに渡す", "サルベージベンチ解放"),
+    ],
+    2: [("barya", "裏切り者の通路", "バルバラを倒してバリャを拾う", "セケマの試練への入場アイテム")],
+    3: [
+        ("chaos-entry", "キメラの湿地", "キメラを倒して試練用アイテムを拾う", "カオスの試練への入場アイテム"),
+        ("reforge", "溶融した宝物庫", "メクトゥルのクエスト品を拾い、オズワルドに渡す", "リフォージベンチ解放"),
+    ],
+    4: [
+        ("map-kedge", "ケッジ湾", "地図の断片を拾う", "破れた地図（ケッジ湾）"),
+        ("map-whakapanu", "ワーカパヌ島", "地図の断片を拾う", "破れた地図（ワーカパヌ島）"),
+        ("map-kin", "キンの島", "地図の断片を拾う", "破れた地図（キンの島）"),
+        ("map-shrike", "モズの島", "地図の断片を拾う", "破れた地図（モズの島）"),
+        ("plunder", "キングスマーチ", "断片4つをマコルに届ける", "略奪の岬への航路"),
+    ],
+}
+
+
+def reward_rows(entries):
     rows = []
-    for key, area, action, effect in rewards[act]:
+    for key, area, action, effect in entries:
         rows.append(f'<label><input type="checkbox" data-reward="{key}">'
                     f'<span><b>{escape(effect)}</b><small>{escape(area)}で{escape(action)}。</small></span></label>')
+    return "".join(rows)
+
+
+def checklist(act):
     return (f'<section class="checklist" id="check-act{act}"><h2>Act {act} クリア時の確認</h2>'
             f'<p>クリア時のレベル目安　<b>Lv. {levels[act - 1]} 前後</b></p>'
             '<p><small>攻略例をもとにしたキャラクターレベルの目安です。進行に必要な最低レベルはありません。</small></p>'
-            '<h3>恒久強化の取得チェック</h3><p>効果を取得したらチェックしてください。</p>'
+            '<p>報酬を受け取ったらチェックしてください。</p>'
             '<p><output aria-live="polite"></output> <small class="storage-note">このブラウザに保存</small></p>'
-            + ''.join(rows) + '</section>')
+            + '<h3>恒久強化</h3>' + reward_rows(rewards[act])
+            + '<h3>寄り道で取れる報酬・解放</h3>' + reward_rows(optional[act]) + '</section>')
